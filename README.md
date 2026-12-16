@@ -7,7 +7,7 @@ The root catalog page for **aidevelopment.in**. A static landing page that lists
 Static HTML + CSS + a little vanilla JavaScript (`app.js`) and one serverless function (`api/projects.js`). No build step, no npm dependencies.
 
 - Typography: **Instrument Serif** (headline) + **Inter** (everything else), via Google Fonts CDN
-- Design: one serif display headline (Instrument Serif) with Inter for everything else, one background and text colour, one blue accent for interactive states only. Surfaces are separated by tone, not borders. Light and dark follow the system setting.
+- Design: Instrument Serif for the headline and icon initials, Inter for everything else, one blue accent, tonal surfaces, an 8px spacing scale and 12px radius. Authored inline SVG only (logo, hero illustration, category glyphs); no external images.
 - Single page: `index.html`, stylesheet `styles.css`
 - Rows: discovered by `api/projects.js`, customized by `projects.json`
 
@@ -48,9 +48,17 @@ How it works: `api/projects.js` asks the Vercel API for every project on your ac
 
 ## The catalog page
 
-A search box (press `/` to focus it) live-filters by name, tagline, description, category, tags and domain. Next to it are a **Category** dropdown, a **Link** dropdown (aidevelopment.in subdomain, custom domain, vercel.app) and a **Sort** dropdown (curated, name, newest). Search and both filters combine, with an "N of M" count. The filters are kept in the address bar (`?q=&cat=&link=`), so a filtered view can be shared or reloaded. Each row shows the name, a one-line description (full text on hover, wrapped on phones), the category, and an access link with the host; the whole row is also clickable. The 5 original projects are written into `index.html` as a plain list, shown if JavaScript or the API is unavailable (regenerate them from `rowHtml` in `app.js` if you change the row markup).
+- **Search** (press `/` to focus, `Esc` to clear) live-filters by name, tagline, description, category, tags and domain.
+- **Category chips** (with counts and a small icon) are the main filter. They are built from the `category` field in `projects.json`; projects without one are `Uncategorized`, listed last.
+- **Link** dropdown: aidevelopment.in subdomain, custom domain, or vercel.app. **Sort**: curated, A to Z, newest.
+- Everything combines, with an "N of M" count, a summary of the active filters and **Clear all**. State lives in the address bar (`?q=&cat=&link=&sort=&view=`), so a view can be shared or reloaded.
+- **List / Grid** toggle. The choice is remembered in the browser (`localStorage`) and can be forced with `?view=grid`. Both views use the same markup, so switching does not re-render.
+- Each item has a generated icon tile (initials on one of 10 colours chosen from the subdomain), a one-line description (full text on hover, wrapped in grid and on phones), a category glyph, an access link showing the host, and a **New** tag for projects created in the last 14 days.
+- Keyboard: `/` search, Arrow Up and Down move between rows (from the search box too), `Esc` clears.
+- Motion is CSS-first (hero illustration drift, staggered entrance, rows fading in as they scroll into view, hover lift). It is all switched off for `prefers-reduced-motion`, and nothing is hidden without JavaScript.
+- Light and dark follow the system setting. The 5 original projects are also written into `index.html` as a plain list, shown if JavaScript or the API is unavailable (regenerate them from `rowHtml` in `app.js` if you change the item markup).
 
-New rows get an automatic name (from the Vercel project name), the Vercel project description, the category `Uncategorized`, and no extra styling.
+New rows get an automatic name (from the Vercel project name), the Vercel project description, the category `Uncategorized`, and a generated icon tile.
 
 ### Optional: customize a row
 
